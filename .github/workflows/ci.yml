@@ -639,14 +639,14 @@ jobs:
 
       - name: Post coverage to PR
         if: steps.find-coverage.outputs.found == 'true' && steps.coverage-check.outcome == 'success' && github.event_name == 'pull_request'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: coverage
           path: ./coverage-report/SummaryGithub.md
 
       - name: Post coverage failure to PR
         if: steps.find-coverage.outputs.found == 'true' && steps.coverage-check.outcome == 'failure' && github.event_name == 'pull_request'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: coverage
           path: ./coverage-report/SummaryGithub.md
@@ -711,7 +711,7 @@ jobs:
 
       - name: Post format failure to PR
         if: steps.fmt.outcome == 'failure' && github.event_name == 'pull_request'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: format
           path: ./format-report.md
@@ -773,7 +773,7 @@ jobs:
 
       - name: Post roslyn failure to PR
         if: steps.roslyn.outcome == 'failure' && github.event_name == 'pull_request'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: roslyn
           path: ./roslyn-report.md
@@ -854,7 +854,7 @@ jobs:
 
       - name: Post audit failure to PR
         if: steps.audit.outcome == 'failure' && github.event_name == 'pull_request'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: audit
           path: ./audit-report.md
